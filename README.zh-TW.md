@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/icon.png" alt="tldr-3 icon" width="140">
+</p>
+
+<p align="center">
   <a href="tldr-3"><img src="https://img.shields.io/badge/skill-tldr--3-24292f?style=flat-square&labelColor=555" alt="skill: tldr-3"></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat-square&labelColor=555&logo=github&logoColor=white" alt="license: MIT"></a>
