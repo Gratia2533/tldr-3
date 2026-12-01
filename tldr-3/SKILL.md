@@ -5,7 +5,7 @@ description: Summarize text, documents, meetings, technical specs, or research p
 
 # tldr-3
 
-Summarize any source into a scannable, strictly grounded Rule-of-Three structure calibrated to human working-memory limits, conversational closure, and LLM long-context constraints.
+Summarize any source into a scannable, strictly grounded Rule-of-Three structure calibrated to human working-memory limits, three-part list structure, and long-context constraints.
 
 For the research rationale, empirical thresholds, and scope boundaries behind these rules, see [references/scientific-basis.md](references/scientific-basis.md).
 
@@ -27,7 +27,7 @@ For the research rationale, empirical thresholds, and scope boundaries behind th
 
 ## Long-Context Pre-Processing (Map-Reduce)
 
-LLMs exhibit a U-shaped attention curve over long inputs, reliably capturing openings and endings while missing middle sections (*Lost in the Middle*). Whenever the source spans multiple sections or is long (roughly > 2,000 English words, > 3,000 CJK characters, or multi-page transcripts/specs/papers), run a two-stage pass before producing the final output:
+In long-context QA and retrieval benchmarks, LLMs exhibit a U-shaped performance curve and often underuse middle sections (*Lost in the Middle*). As a defensive design choice for summarization, whenever the source spans multiple sections or is long (roughly > 2,000 English words, > 3,000 CJK characters, or multi-page transcripts/specs/papers), run a two-stage pass before producing the final output:
 
 1. **Map (section-by-section extraction):** Partition the source along natural section boundaries (headings, agenda items, or chronological blocks). Extract core claims, exact figures, conditions, and exceptions from every section—explicitly covering middle sections rather than skimming only the lead and conclusion.
 2. **Reduce (structured synthesis):** Synthesize the section extracts into the selected Mode below, then verify that high-salience facts or caveats from middle sections survived synthesis.
@@ -48,7 +48,7 @@ Structure the output as **4 top-level chunks** (1 conclusion + 3 points ordered 
    - **Key evidence or impact:** Concrete numbers, scope, or verifiable rationale recoded into one cohesive chunk.
    - **Next actions or risks:** Action items, owners, deadlines, counterpoints, or open risks to close the summary cleanly (mark as not mentioned if absent).
 
-**Persuasive / advocacy sources** (marketing copy, sales decks, pitches, opinion pieces): In persuasion settings, piling on 4+ positive claims triggers skepticism rather than clarity. Do not uncritically repeat a laundry list of promotional claims; distill the pitch into the 3-slot decision frame above—separating assertions from verifiable evidence and surfacing missing proof or risks in slot 3.
+**Persuasive / advocacy sources** (marketing copy, sales decks, pitches, opinion pieces): When readers recognize a persuasion motive, piling on 4+ positive claims can trigger skepticism rather than clarity. Do not uncritically repeat a laundry list of promotional claims; distill the pitch into the 3-slot decision frame above—separating assertions from verifiable evidence and surfacing missing proof or risks in slot 3.
 
 ### Mode 2: 3-Dimension Risk-Proof Summary (High-Precision Documents)
 
@@ -69,7 +69,7 @@ Additional requirements for Mode 2:
 
 Switch to this mode when the user asks for an ultra-dense summary, executive card, or fixed-slot blurb, or explicitly requests Chain of Density (CoD).
 
-Perform **3 progressive compression rounds** internally and **stop at Round 3** (the empirical sweet spot balancing informativeness—~0.15 entity density—against readability; further rounds over-pack text and degrade comprehension):
+Perform **3 progressive compression rounds** internally and **stop at Round 3** (a design choice targeting a middle ground between informativeness—~0.15 entity density—and readability, since later rounds tend to over-pack text):
 
 1. **Round 1 (Sparse baseline):** Draft a clear, readable baseline summary (~100–120 CJK characters or ~60–80 English words; ~4–5 sentences) covering the main arc.
 2. **Round 2 (First densification):** Scan the source for **1–3 missing entities** satisfying all five criteria:

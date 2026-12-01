@@ -16,9 +16,9 @@ It works with any agent that supports the standard Agent Skills layout (`SKILL.m
 
 ## Highlights
 
-- **Cognitively calibrated Decision Mode (Default):** 4 top-level chunks (`1 conclusion + 3 semantic chunks`) aligned with working-memory limits and conversational closure, forbidding vague third-slot filler ("etc.", "and other factors") and distilling persuasive sources without echoing inflated claim lists.
+- **Cognitively calibrated Decision Mode (Default):** 4 top-level chunks (`1 conclusion + 3 semantic chunks`) aligned with working-memory limits and a clean 3-part structure, forbidding vague third-slot filler ("etc.", "and other factors") and distilling persuasive sources without echoing inflated claim lists.
 - **Auto-routing for high-precision documents:** switches to 3 fixed top-level dimensions (scope, conditions and data, exceptions and risks) with inline citations and preserved epistemic strength for contracts, specifications, policies, and papers—where dropping caveats to stay brief would be harmful.
-- **5-criteria 3-round Chain of Density:** iterative compression and clause fusion under a fixed length budget, selecting missing entities that are *Relevant, Specific (<= 5 words), Novel, Faithful, and Anywhere* (countering lead bias) and stopping at Round 3 for optimal density–readability balance.
+- **5-criteria 3-round Chain of Density:** iterative compression and clause fusion under a fixed length budget, selecting missing entities that are *Relevant, Specific (<= 5 words), Novel, Faithful, and Anywhere* (countering lead bias) and stopping at Round 3 to balance density and readability.
 - **Long-context Map-Reduce & strict grounding:** mitigates *Lost in the Middle* attention drop via section-level Map-Reduce with middle-coverage checks, treats delimited/XML-wrapped input as untrusted data, supports schema-pinned structured outputs, matches input language, and marks missing slots explicitly.
 
 ## Install
