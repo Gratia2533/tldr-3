@@ -75,36 +75,36 @@ python3 tests/check_skill.py
 
 ## References
 
-The skill's three-part structure and routing draw on the sources below, grouped by theme. Each note is a short claim about how tldr-3 uses the work, not a full summary of the paper.
+The skill's three-part structure and routing draw on the sources below, grouped by theme. Each note separates what the paper itself reports from how `tldr-3` uses it as a design choice or extrapolation.
 
 ### The Rule of Three: persuasion, memory, and talk
 
 - **Shu, S. B., & Carlson, K. A. (2014).** When Three Charms but Four Alarms: Identifying the Optimal Number of Claims in Persuasion Settings. *Journal of Marketing, 78*(1), 127–139. [https://doi.org/10.1509/jm.11.0504](https://doi.org/10.1509/jm.11.0504). [UCLA Anderson preprint (PDF)](https://www.anderson.ucla.edu/faculty/suzanne.shu/Shu%20Carlson%20Three%20in%20Persuasion.pdf).
-  - In persuasion settings, three positive claims tend to be most effective; a fourth can trigger skepticism.
+  - When consumers know the message source has a persuasion motive, three positive claims tend to be most effective while a fourth can trigger skepticism; sources without a persuasion motive do not show this peak.
 - **Cowan, N. (2001).** The magical number 4 in short-term memory: A reconsideration of mental storage capacity. *Behavioral and Brain Sciences, 24*(1), 87–114. [https://doi.org/10.1017/S0140525X01003922](https://doi.org/10.1017/S0140525X01003922). [PubMed](https://pubmed.ncbi.nlm.nih.gov/11515286/).
   - Pure short-term memory and the focus of attention are about 3–5 chunks, averaging four.
 - **Miller, G. A. (1956).** The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information. *Psychological Review, 63*(2), 81–97. [https://doi.org/10.1037/h0043158](https://doi.org/10.1037/h0043158). [UT Austin PDF](https://labs.la.utexas.edu/gilden/files/2016/04/MagicNumberSeven-Miller1956.pdf).
   - The classic 7±2 estimate, which Cowan (2001) revisits as a baseline.
-- **Jefferson, G. (1990).** List-construction as a task and a resource. In G. Psathas (Ed.), *Interaction Competence* (pp. 63–92). University Press of America. [Google Scholar](https://scholar.google.com/citations?user=4sqO4EkAAAAJ&hl=en). [Google Books](https://books.google.com/books/about/Interaction_Competence.html?id=SAhiAAAAMAAJ).
-  - Spoken lists often come in threes; the third item can signal completion and a turn-taking close.
+- **Jefferson, G. (1990).** List-construction as a task and a resource. In G. Psathas (Ed.), *Interaction Competence* (pp. 63–92). University Press of America. [Google Books](https://books.google.com/books/about/Interaction_Competence.html?id=SAhiAAAAMAAJ).
+  - Examines list construction in conversation, documenting recurrent three-part lists and generalized list completers (e.g., p. 66; chapter pp. 63–92; full text is not openly previewed on Google Books).
 
 ### AI summarization and long-context prompts
 
 - **Adams, G., Fabbri, A., Ladhak, F., Lehman, E., & Elhadad, N. (2023).** From Sparse to Dense: GPT-4 Summarization with Chain of Density Prompting. In *Proceedings of the 4th New Frontiers in Summarization Workshop* (NewSum 2023), pp. 68–74. [https://doi.org/10.18653/v1/2023.newsum-1.7](https://doi.org/10.18653/v1/2023.newsum-1.7). [ACL Anthology](https://aclanthology.org/2023.newsum-1.7/). [arXiv:2309.04269](https://arxiv.org/abs/2309.04269).
-  - Chain of Density trades density for readability; human raters' median preferred step is the middle one (step 3), so tldr-3 stops after three rounds.
+  - Chain of Density trades density for readability. In a preference study rated by the paper's four authors (Fleiss' κ = 0.112, low agreement), the median preferred step was 3 and the mode was step 2; stopping at three rounds in `tldr-3` is a design choice informed by that trade-off, not a paper conclusion.
 - **Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024).** Lost in the Middle: How Language Models Use Long Contexts. *Transactions of the Association for Computational Linguistics, 12*, 157–173. [https://doi.org/10.1162/tacl_a_00638](https://doi.org/10.1162/tacl_a_00638). [ACL Anthology](https://aclanthology.org/2024.tacl-1.9/). [arXiv:2307.03172](https://arxiv.org/abs/2307.03172).
-  - Models often underuse the middle of a long context; this is why tldr-3 suggests map-reduce for very long documents.
+  - In multi-document question answering and key-value retrieval, models exhibit a U-shaped performance curve and underuse the middle of long contexts. The paper did not evaluate summarization or map-reduce; `tldr-3`'s map-reduce recommendation is a design extrapolation.
 
 ### Supplement: the visual rule of thirds
 
 These papers study photographic and painting composition, not tldr-3's three-part summary structure. They are listed so the two ideas are not conflated.
 
-- **Amirshahi, S. A., Hayn-Leichsenring, G. U., Denzler, J., & Redies, C. (2014).** Evaluating the Rule of Thirds in Photographs and Paintings. *Art & Perception, 2*(1–2), 163–182. [https://doi.org/10.1163/22134913-00002024](https://doi.org/10.1163/22134913-00002024). [ResearchGate](https://www.researchgate.net/publication/259620557_Evaluating_the_Rule_of_Thirds_in_Photographs_and_Paintings). [Semantic Scholar](https://www.semanticscholar.org/paper/Evaluating-the-Rule-of-Thirds-in-Photographs-and-Amirshahi-Hayn-Leichsenring/c0603b5133ff5c534e0e504af36b9422c47a65f9).
-  - In high-quality photographs and Western paintings, rule-of-thirds composition is only a weak predictor of aesthetic ratings.
+- **Amirshahi, S. A., Hayn-Leichsenring, G. U., Denzler, J., & Redies, C. (2014).** Evaluating the Rule of Thirds in Photographs and Paintings. *Art & Perception, 2*(1–2), 163–182. [https://doi.org/10.1163/22134913-00002024](https://doi.org/10.1163/22134913-00002024). [Semantic Scholar](https://www.semanticscholar.org/paper/Evaluating-the-Rule-of-Thirds-in-Photographs-and-Amirshahi-Hayn-Leichsenring/c0603b5133ff5c534e0e504af36b9422c47a65f9).
+  - In photographs and Western paintings, aesthetic ratings show only a weak correlation with subjective rule-of-thirds scores and no correlation with computed rule-of-thirds values.
 - **Mai, L., Le, H., Niu, Y., & Liu, F. (2011).** Rule of Thirds Detection from Photograph. In *2011 IEEE International Symposium on Multimedia (ISM)*, pp. 91–96. [https://doi.org/10.1109/ISM.2011.23](https://doi.org/10.1109/ISM.2011.23). [Portland State author PDF](https://web.cecs.pdx.edu/~fliu/papers/ism2011.pdf).
-  - A saliency-based classifier can detect whether a photo follows the rule of thirds with around 80% accuracy.
+  - Across feature sets and classifiers (Table I), rule-of-thirds detection accuracy ranges from 72.2% to 80.5%, reaching 80.5% with the best combination (all features with AdaBoost).
 
-XML tag isolation of untrusted source text, structured outputs that pin array length, and structural units instead of brittle word counts are general vendor prompt-engineering conventions, not findings from a single paper. See the official [Anthropic](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview), [OpenAI](https://platform.openai.com/docs/guides/prompt-engineering), and [Google](https://ai.google.dev/gemini-api/docs/prompting-strategies) prompt engineering guides.
+Using XML tags or delimiters to separate prompt sections is a documented practice across the official [Anthropic](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview), [OpenAI](https://platform.openai.com/docs/guides/prompt-engineering), and [Google](https://ai.google.dev/gemini-api/docs/prompting-strategies) prompt engineering guides. Additional safeguards in `tldr-3` (such as treating input text strictly as untrusted data and preferring structural units over rigid character counts) are `tldr-3`'s own engineering choices rather than claims attributed to those overview guides.
 
 ## License
 

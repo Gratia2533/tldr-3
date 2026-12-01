@@ -75,36 +75,36 @@ python3 tests/check_skill.py
 
 ## 參考文獻
 
-以下依主題整理 tldr-3 結構與路由所參考的來源。每條「對應觀點」只寫 skill 如何使用該文獻，不是論文全文摘要。
+以下依主題整理 tldr-3 結構與路由所參考的來源。每條說明會區分文獻本身的實證發現，以及 tldr-3 採納的設計選擇或延伸推論。
 
 ### 三分原則：說服、記憶與口語互動
 
 - **Shu, S. B., & Carlson, K. A. (2014).** When Three Charms but Four Alarms: Identifying the Optimal Number of Claims in Persuasion Settings. *Journal of Marketing, 78*(1), 127–139. [https://doi.org/10.1509/jm.11.0504](https://doi.org/10.1509/jm.11.0504)。[UCLA Anderson 預印本 PDF](https://www.anderson.ucla.edu/faculty/suzanne.shu/Shu%20Carlson%20Three%20in%20Persuasion.pdf)。
-  - 在有說服動機的情境中，三個正面論點通常最有效，第四個可能引發懷疑。
+  - 當消費者知道訊息來源具有說服動機時，三個正面論點通常最有效，第四個可能引發懷疑；若來源無說服動機則沒有這個峰值。
 - **Cowan, N. (2001).** The magical number 4 in short-term memory: A reconsideration of mental storage capacity. *Behavioral and Brain Sciences, 24*(1), 87–114. [https://doi.org/10.1017/S0140525X01003922](https://doi.org/10.1017/S0140525X01003922)。[PubMed](https://pubmed.ncbi.nlm.nih.gov/11515286/)。
   - 純粹短期記憶與注意力焦點的容量約為 3 至 5 個組塊，平均約 4 個。
 - **Miller, G. A. (1956).** The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information. *Psychological Review, 63*(2), 81–97. [https://doi.org/10.1037/h0043158](https://doi.org/10.1037/h0043158)。[UT Austin PDF](https://labs.la.utexas.edu/gilden/files/2016/04/MagicNumberSeven-Miller1956.pdf)。
   - 早期經典的 7±2 容量估計，是 Cowan (2001) 重新檢視時的對照基準。
-- **Jefferson, G. (1990).** List-construction as a task and a resource. In G. Psathas (Ed.), *Interaction Competence* (pp. 63–92). University Press of America。[Google Scholar](https://scholar.google.com/citations?user=4sqO4EkAAAAJ&hl=en)。[Google Books](https://books.google.com/books/about/Interaction_Competence.html?id=SAhiAAAAMAAJ)。
-  - 口語互動中的清單常以三項為單位，第三項可作為完整與輪替收尾的訊號。
+- **Jefferson, G. (1990).** List-construction as a task and a resource. In G. Psathas (Ed.), *Interaction Competence* (pp. 63–92). University Press of America。[Google Books](https://books.google.com/books/about/Interaction_Competence.html?id=SAhiAAAAMAAJ)。
+  - 分析口語互動中的清單建構，記錄了反覆出現的三項清單結構與泛化清單收尾詞（generalized list completers，如 p. 66；全章頁碼 pp. 63–92；Google Books 未開放內文預覽）。
 
 ### AI 摘要與長文本提示設計
 
 - **Adams, G., Fabbri, A., Ladhak, F., Lehman, E., & Elhadad, N. (2023).** From Sparse to Dense: GPT-4 Summarization with Chain of Density Prompting. In *Proceedings of the 4th New Frontiers in Summarization Workshop* (NewSum 2023), pp. 68–74. [https://doi.org/10.18653/v1/2023.newsum-1.7](https://doi.org/10.18653/v1/2023.newsum-1.7)。[ACL Anthology](https://aclanthology.org/2023.newsum-1.7/)。[arXiv:2309.04269](https://arxiv.org/abs/2309.04269)。
-  - Chain of Density 在密度與可讀性之間有權衡；人類評分的偏好中位數落在中間步驟（第 3 步），因此 tldr-3 在三輪後停止。
+  - Chain of Density 在密度與可讀性之間有權衡；在由論文 4 位作者評分的偏好研究中（Fleiss' κ = 0.112，一致性偏低），偏好中位數落在第 3 步、眾數為第 2 步。tldr-3 在三輪後停止是受此權衡啟發的設計選擇，並非論文直接結論。
 - **Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024).** Lost in the Middle: How Language Models Use Long Contexts. *Transactions of the Association for Computational Linguistics, 12*, 157–173. [https://doi.org/10.1162/tacl_a_00638](https://doi.org/10.1162/tacl_a_00638)。[ACL Anthology](https://aclanthology.org/2024.tacl-1.9/)。[arXiv:2307.03172](https://arxiv.org/abs/2307.03172)。
-  - 長文本的中段資訊較容易被模型忽略，是 tldr-3 對超長文件改用 map-reduce 的依據。
+  - 在多文件問答與鍵值檢索任務中，模型呈現 U 型效能曲線、容易忽略長文本中段；論文未測試摘要或 map-reduce，tldr-3 對超長文件改用 map-reduce 屬於設計上的延伸推論。
 
 ### 補充：視覺構圖的「三分法（Rule of Thirds）」
 
 以下文獻討論的是攝影與繪畫構圖，不是 tldr-3 的三分摘要結構；列在這裡是為了避免兩者被混為一談。
 
-- **Amirshahi, S. A., Hayn-Leichsenring, G. U., Denzler, J., & Redies, C. (2014).** Evaluating the Rule of Thirds in Photographs and Paintings. *Art & Perception, 2*(1–2), 163–182. [https://doi.org/10.1163/22134913-00002024](https://doi.org/10.1163/22134913-00002024)。[ResearchGate](https://www.researchgate.net/publication/259620557_Evaluating_the_Rule_of_Thirds_in_Photographs_and_Paintings)。[Semantic Scholar](https://www.semanticscholar.org/paper/Evaluating-the-Rule-of-Thirds-in-Photographs-and-Amirshahi-Hayn-Leichsenring/c0603b5133ff5c534e0e504af36b9422c47a65f9)。
-  - 在高品質照片與西方繪畫中，三分構圖對主觀美學評分的預測力相當有限。
+- **Amirshahi, S. A., Hayn-Leichsenring, G. U., Denzler, J., & Redies, C. (2014).** Evaluating the Rule of Thirds in Photographs and Paintings. *Art & Perception, 2*(1–2), 163–182. [https://doi.org/10.1163/22134913-00002024](https://doi.org/10.1163/22134913-00002024)。[Semantic Scholar](https://www.semanticscholar.org/paper/Evaluating-the-Rule-of-Thirds-in-Photographs-and-Amirshahi-Hayn-Leichsenring/c0603b5133ff5c534e0e504af36b9422c47a65f9)。
+  - 在照片與西方繪畫中，主觀美學評分與主觀三分構圖分數僅呈弱相關，與演算法計算出的三分構圖值則無相關。
 - **Mai, L., Le, H., Niu, Y., & Liu, F. (2011).** Rule of Thirds Detection from Photograph. In *2011 IEEE International Symposium on Multimedia (ISM)*, pp. 91–96. [https://doi.org/10.1109/ISM.2011.23](https://doi.org/10.1109/ISM.2011.23)。[Portland State 作者 PDF](https://web.cecs.pdx.edu/~fliu/papers/ism2011.pdf)。
-  - 以顯著圖與分類器自動偵測照片是否符合三分構圖，準確率約 80%。
+  - 依特徵組合與分類器不同（Table I），三分構圖偵測準確率介於 72.2%–80.5%，僅在最佳組合（全特徵搭配 AdaBoost）時達到 80.5%。
 
-以 XML 標籤隔離不可信原文、用 Structured Outputs 鎖定陣列長度，以及用結構單位取代脆的字數限制，屬於各家 LLM 官方 Prompt Engineering 指南的通用工程慣例，並非源自單一論文。可參見 [Anthropic](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)、[OpenAI](https://platform.openai.com/docs/guides/prompt-engineering) 與 [Google](https://ai.google.dev/gemini-api/docs/prompting-strategies) 的官方指南。
+以 XML 標籤或分隔標記區隔提示段落，見於 [Anthropic](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)、[OpenAI](https://platform.openai.com/docs/guides/prompt-engineering) 與 [Google](https://ai.google.dev/gemini-api/docs/prompting-strategies) 的官方 Prompt Engineering 指南。至於將輸入視為不可信資料防範注入，以及以結構單位取代僵硬字數限制等作法，屬於 tldr-3 自身的工程設計選擇，而非上述三份總覽指南的共通結論。
 
 ## 授權
 
