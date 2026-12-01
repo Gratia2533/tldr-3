@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate tldr-3/SKILL.md has the required Agent Skill frontmatter."""
+"""Validate tldr-3/SKILL.md frontmatter, structure, and local references."""
 
 from __future__ import annotations
 
@@ -8,10 +8,19 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "tldr-3" / "SKILL.md"
+SKILL_DIR = ROOT / "tldr-3"
+SKILL = SKILL_DIR / "SKILL.md"
 EXPECTED_NAME = "tldr-3"
 DESCRIPTION_LIMIT = 1024
 NAME_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+REQUIRED_SECTIONS = (
+    "## Core Rules",
+    "## Long-Context Pre-Processing (Map-Reduce)",
+    "### Mode 1:",
+    "### Mode 2:",
+    "### Mode 3:",
+)
 
 
 def fail(message: str) -> None:
@@ -51,6 +60,26 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
     return fields, body
 
 
+def check_local_links(body: str) -> int:
+    skill_root = SKILL_DIR.resolve()
+    checked = 0
+    for raw_target in LINK_RE.findall(body):
+        target = raw_target.strip().split("#", 1)[0]
+        if not target or target.startswith(("http://", "https://", "mailto:")):
+            continue
+        resolved = (SKILL.parent / target).resolve()
+        try:
+            resolved.relative_to(skill_root)
+        except ValueError:
+            fail(f"local link escapes tldr-3/ skill directory: {raw_target!r}")
+        if not resolved.is_file():
+            fail(f"referenced local file is missing: {raw_target!r}")
+        if not resolved.read_text(encoding="utf-8").strip():
+            fail(f"referenced local file is empty: {raw_target!r}")
+        checked += 1
+    return checked
+
+
 def main() -> None:
     if not SKILL.is_file():
         fail("tldr-3/SKILL.md is missing")
@@ -79,7 +108,17 @@ def main() -> None:
     if not body.strip():
         fail("SKILL.md has no body after frontmatter")
 
-    print("PASS: tldr-3/SKILL.md frontmatter and body are valid")
+    for section in REQUIRED_SECTIONS:
+        if section not in body:
+            fail(f"SKILL.md is missing required section marker: {section!r}")
+
+    checked_links = check_local_links(body)
+    if checked_links == 0:
+        fail("SKILL.md must link to at least one local reference file inside tldr-3/")
+
+    print(
+        f"PASS: tldr-3/SKILL.md frontmatter, sections, and {checked_links} local reference(s) are valid"
+    )
 
 
 if __name__ == "__main__":

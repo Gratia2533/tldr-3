@@ -16,10 +16,10 @@ It works with any agent that supports the standard Agent Skills layout (`SKILL.m
 
 ## Highlights
 
-- **Default Decision Mode:** one-sentence conclusion plus three structured key points (finding, evidence or impact, next actions or risks).
-- **Auto-routing for high-precision documents:** switches to a three-dimension risk-proof format (scope, conditions and data, exceptions and risks) with inline citations for contracts, specifications, and papers.
-- **3-round Chain of Density:** supports fixed-slot ultra-dense compression without sacrificing readability.
-- **Language-adaptive and grounded:** matches the input language automatically, preserves exact numbers and terms, and marks missing information instead of inventing it.
+- **Cognitively calibrated Decision Mode (Default):** 4 top-level chunks (`1 conclusion + 3 semantic chunks`) aligned with working-memory limits and a clean 3-part structure, forbidding vague third-slot filler ("etc.", "and other factors") and distilling persuasive sources without echoing inflated claim lists.
+- **Auto-routing for high-precision documents:** switches to 3 fixed top-level dimensions (scope, conditions and data, exceptions and risks) with inline citations and preserved epistemic strength for contracts, specifications, policies, and papers—where dropping caveats to stay brief would be harmful.
+- **5-criteria 3-round Chain of Density:** iterative compression and clause fusion under a fixed length budget, selecting missing entities that are *Relevant, Specific (<= 5 words), Novel, Faithful, and Anywhere* (countering lead bias) and stopping at Round 3 to balance density and readability.
+- **Long-context Map-Reduce & strict grounding:** mitigates *Lost in the Middle* attention drop via section-level Map-Reduce with middle-coverage checks, treats delimited/XML-wrapped input as untrusted data, supports schema-pinned structured outputs, matches input language, and marks missing slots explicitly.
 
 ## Install
 
@@ -59,8 +59,9 @@ Full routing rules, output structure, and gotchas are in [`tldr-3/SKILL.md`](tld
 
 ## Contents
 
-- `tldr-3/SKILL.md` — skill instructions, mode routing, and grounding rules
-- `tests/check_skill.py` — light frontmatter check (not needed when copying `tldr-3/` into a skills folder)
+- `tldr-3/SKILL.md` — skill instructions, mode routing, Map-Reduce protocol, and grounding rules
+- `tldr-3/references/scientific-basis.md` — evidence-to-rule mapping, empirical thresholds, and scope boundaries bundled inside the skill
+- `tests/check_skill.py` — frontmatter, section, and local-reference check (not needed when copying `tldr-3/` into a skills folder)
 
 ## Running Checks
 
